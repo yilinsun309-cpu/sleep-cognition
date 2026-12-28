@@ -15,9 +15,13 @@
 - [综合 Notebook（含执行输出）](notebooks/analysis.ipynb)：完整分析过程与图表。
 - [数据及来源说明](data/README.md)：版本、许可、校验值与字段字典。
 - [R 分析参考](code/analysis_reference.R)：保留更详细的原有建模与敏感性分析计算；不作为第二个受支持的运行入口。
-- [复现说明](repro/README.md)：环境与唯一运行命令。
+- [依赖清单](requirements.txt)：已验证的 Python 包版本。
 
-在本目录运行 `python -m pip install -r repro/requirements.txt`，然后运行 `python repro/run_notebook.py`。从其他目录调用该脚本也能定位项目。数据已包含在目录中，分析过程不需要联网下载。
+本次已验证 Python 3.13.5。建议在独立虚拟环境中，从项目根目录运行 `python -m pip install -r requirements.txt`，然后使用支持 Notebook 的编辑器打开 `notebooks/analysis.ipynb`，选择安装了这些依赖的 Python 环境，运行全部单元格。Notebook 的工作目录应为项目根目录或 `notebooks/`。
+
+数据已包含在目录中，分析过程不需要联网下载。Notebook 会校验输入数据的 SHA-256；表格、图像、运行摘要和环境版本均直接保存在 Notebook 输出中，不额外生成报告或复现目录。
+
+R 文件保留原有计算细节，与 Python 实现不保证逐数值一致。Python 使用训练集内变量筛选、中心化及样条基函数，并采用固定随机种子。WLS 使用对数残差平方对拟合值回归的方差模型，属于独立敏感性检查；不能与历史 WLS fitted² 指标混用。历史流程先在全数据上筛选和中心化，再划分训练测试集，存在信息泄漏风险；Notebook 区分历史值与新运行值，也区分全数据拟合与测试误差。
 
 ## 项目工作
 
